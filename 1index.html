@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>УМА — Portfolio | Operational Marketer</title>
+    <style>
+        /* --- RESET AND CORE STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-deep: #060214;
+            --bg-card: rgba(255, 255, 255, 0.04);
+            --border-card: rgba(255, 255, 255, 0.12);
+            --text-main: #ffffff;
+            --text-secondary: #b4b4c6;
+            --accent-purple: #bd00ff;
+            --accent-pink: #ff007a;
+            --accent-cyan: #00f0ff;
+            --glow-grad: linear-gradient(135deg, #bd00ff 0%, #ff007a 50%, #00f0ff 100%);
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html, body {
+            background-color: var(--bg-deep) !important;
+            color: var(--text-main);
+            font-family: var(--font-family);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- VIBRANT BACKGROUND GLOW EFFECTS --- */
+        .glow-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+            background-color: var(--bg-deep);
+        }
+        .glow-orb {
+            position: absolute;
+            width: 700px; height: 700px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(189,0,255,0.15) 0%, rgba(255,0,122,0.05) 50%, transparent 100%);
+            top: -250px; right: -100px;
+            filter: blur(90px);
+        }
+        .glow-orb-2 {
+            position: absolute;
+            width: 600px; height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0,240,255,0.12) 0%, rgba(189,0,255,0.03) 50%, transparent 100%);
+            bottom: -150px; left: -100px;
+            filter: blur(90px);
+        }
+
+        /* --- LAYOUT CONTAINER --- */
+        .wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 80px 40px;
+        }
+
+        /* --- PREMIUM HEADER --- */
+        header {
+            margin-bottom: 80px;
+            position: relative;
+        }
+        .meta-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, rgba(189,0,255,0.2) 0%, rgba(0,240,255,0.2) 100%);
+            border: 1px solid var(--accent-cyan);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ffffff;
+            font-weight: 700;
+            margin-bottom: 25px;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+        }
+        h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #ffffff 40%, #ff007a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .subtitle {
+            font-size: 1.35rem;
+            color: var(--text-secondary);
+            max-width: 650px;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        /* --- SECTION DEFINITION --- */
+        section {
+            margin-bottom: 90px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .section-hdr {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: linear-gradient(to right, #ffffff, var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .section-hdr::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-pink), transparent);
+        }
+
+        /* --- GRID AND CARDS --- */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 35px;
+        }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 24px;
+            padding: 45px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, transparent 100%);
+            pointer-events: none;
+        }
+        .card:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 240, 255, 0.15), inset 0 0 20px rgba(255, 0, 122, 0.1);
+        }
+
+        /* --- CARD INTERNALS --- */
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .case-tag {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 800;
+            color: var(--accent-cyan);
+            background: rgba(0, 240, 255, 0.1);
+            padding: 4px 12px;
+            border-radius: 6px;
+        }
+        .card-title {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 35px;
+            color: #ffffff;
+        }
+
+        /* --- METRICS DISPLAY --- */
+        .metrics-bar {
+            display: flex;
+            gap: 40px;
+            padding: 15px 25px;
+            border-radius: 16px;
+            background: rgba(255, 0, 122, 0.1);
+            border: 1px solid rgba(255, 0, 122, 0.2);
+            width: fit-content;
+            box-shadow: 0 0 20px rgba(255, 0, 122, 0.1);
+        }
+        .metric-item {
+            display: flex;
+            flex-direction: column;
+        }
+        .metric-val {
+            font-size: 2.5rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            background: var(--glow-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .metric-lbl {
+            font-size: 0.75rem;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        /* --- FLOW MATRIX (STEPS) --- */
+        .flow-matrix {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+        }
+        .flow-node {
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+        .node-lbl {
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-pink);
+            padding-top: 2px;
+        }
+        .node-desc {
+            font-size: 1.05rem;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* --- B2B PRODUCTS / ARCHITECTURE BLOCK --- */
+        .spec-container {
+            background: radial-gradient(circle at top left, rgba(189,0,255,0.15), transparent 60%), var(--bg-card);
+            border: 1px solid var(--accent-purple);
+            box-shadow: 0 0 30px rgba(189, 0, 255, 0.15);
+        }
+        .spec-container:hover {
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 40px rgba(255, 0, 122, 0.25);
+        }
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 35px;
+        }
+        .arch-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-card);
+            padding: 30px;
+            border-radius: 16px;
+            transition: border-color 0.3s ease;
+        }
+        .arch-card:hover {
+            border-color: var(--accent-cyan);
+        }
+        .arch-card h4 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: var(--accent-cyan);
+        }
+        .arch-card p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* --- RESPONSIVE ADJUSTMENTS --- */
+        @media (max-width: 768px) {
+            .wrapper { padding: 40px 20px; }
+            h1 { font-size: 3rem; letter-spacing: -1px; }
+            .flow-node { grid-template-columns: 1fr; gap: 4px; }
+            .metrics-bar { width: 100%; justify-content: space-between; gap: 15px; }
+            .architecture-grid { grid-template-columns: 1fr; }
+            .card { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BACKGROUND SHADERS -->
+    <div class="glow-bg">
+        <div class="glow-orb"></div>
+        <div class="glow-orb-2"></div>
+    </div>
+
+    <!-- MAIN INTERFACE -->
+    <div class="wrapper">
+        <header>
+            <div class="meta-badge">Operational Marketing</div>
+            <h1>Умсальмат</h1>
+            <div class="subtitle">Спецификация: Проектирование промо-активностей, комплексный трафик в E-commerce и масштабирование Performance-кампаний в РСЯ.</div>
+        </header>
+
+        <!-- SECTION 1: PROMO & SPECIAL PROJECTS -->
+        <section id="promo-activities">
+            <div class="section-hdr">Промо-активности & Спецпроекты</div>
+            <div class="grid">
+                
+                <!-- CASE 1: GIFT CARDS -->
+                <div class="card">
+                    <div class="card-meta">
+                        <div class="case-tag">Promo & Product launch</div>
+                    </div>
+                    <div class="card-title">Лендинг и запуск категории «Подарочные карты»</div>
+                    <div class="flow-matrix">
+                        <div class="flow-node">
+                            <div class="node-lbl">Задача</div>
+                            <div class="node-desc">Разработать эффективный инструмент для закрытия боли покупателей «что подарить» и вывести на E-commerce платформе абсолютно новый продукт с высокой маржинальностью.</div>
+                        </div>
+                        <div class="flow-node">
+                            <div class="node-lbl">Действия</div>
+                            <div class="node-desc">Спроектировала UI/UX архитектуру страницы, сделав упор на быструю кастомизацию номиналов. Выделила главные триггеры (покупка за 1 минуту, гарантированный подарок). Синхронизировала работу дизайнеров и разработчиков для внедрения кросс-сейл блоков с фирменной физической упаковкой.</div>
+                        </div>
+                        <div class="flow-node">
+                            <div class="node-lbl">Результат</div>
+                            <div class="node-desc">Создан высококонверсионный лендинг с интуитивно понятным CJM, обеспечивший бесшовный запуск продаж цифровых и физических карт.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CASE 2: RAMADAN -->
+                <div class="card">
+                    <div class="card-meta">
+                        <div class="case-tag">Seasonal Special Project</div>
+                        <div class="metrics-bar">
+                            <div class="metric-item">
+                                <div class="metric-val" data-target="15">+15%</div>
+                                <div class="metric-lbl">CTR в РСЯ</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-title">Масштабный спецпроект «Рамадан» (Промо-подборки + РСЯ)</div>
+                    <div class="flow-matrix">
+                        <div class="flow-node">
+                            <div class="node-lbl">Задача</div>
+                            <div class="node-desc">Обеспечить максимальную генерацию выручки в интернет-магазине в период пикового сезонного спроса на Ближнем Востоке и Кавказе.</div>
+                        </div>
+                        <div class="flow-node">
+                            <div class="node-lbl">Действия</div>
+                            <div class="node-desc">Провела глубокую кластеризацию товарной матрицы под специфику праздника и разработала архитектуру тематических промо-подборок на сайте. На основе собранных сегментов спроса выстроила сквозную воронку: от персонализированных креативов в РСЯ до релевантных посадочных зон.</div>
+                        </div>
+                        <div class="flow-node">
+                            <div class="node-lbl">Результат</div>
+                            <div class="node-desc">Достигнуто перевыполнение планового CTR рекламных кампаний в РСЯ на 15% среди целевых когорт пользователей при кратном росте вовлеченности на сайте.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CASE 3: BACK TO SCHOOL -->
+                <div class="card">
+                    <div class="card-meta">
+                        <div class="case-tag">Seasonal Promo</div>
+                        <div class="metrics-bar">
+                            <div class="metric-item">
+                                <div class="metric-val" data-target="93">+93%</div>
+                                <div class="metric-lbl">Выполнение KPI</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-title">Сезонная промо-кампания «Back to School»</div>
+                    <div class="flow-matrix">
+                        <div class="flow-node">
+                            <div class="node-lbl">Задача</div>
+                            <div class="node-desc">Аккумулировать и монетизировать целевой трафик (родители, студенты) в сегменте электроники и аксессуаров перед началом учебного года.</div>
+                        </div>
+                        <div class="flow-node">
+                            <div class="node-lbl">Действия</div>
+                            <div class="node-desc">Сформировала продуктовые связки под разные сегменты («комплект для первокурсника», «гаджеты для школы»). Курировала проектирование интерфейса страницы, логику распределения баннеров и приоритетность товарной выдачи.</div>
+                        </div>
+                        <div class="flow-node">
+                            <div class="node-lbl">Результат</div>
+                            <div class="node-desc">Обеспечен высокий уровень удержания (Time on Page) и точное выполнение планового KPI по кликам и переходам в каталог на 93%.</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 2: PERFORMANCE MARKETING -->
+        <section id="performance">
+            <div class="section-hdr">Performance Marketing & РСЯ</div>
+            <div class="grid">
+                
+                <!-- CASE 4: AIR CONDITIONERS -->
+                <div class="card">
+                    <div class="card-meta">
+                        <div class="case-tag">Traffic & Real-time Optimization</div>
+                        <div class="metrics-bar">
+                            <div class="metric-item">
+                                <div class="metric-val" data-target="93">93.7%</div>
+                                <div class="metric-lbl">Выполнение плана</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-title">Кампания «Кондиционеры» (Управление спросом: Промо + РСЯ)</div>
+                    <div class="flow-matrix">
+                        <div class="flow-node">
+                            <div class="node-lbl">Задача</div>
+                            <div class="node-desc">Перехватить и монетизировать резкий краткосрочный спрос на климатическую технику в период аномальной летней жары, обойдя конкурентов в жестком аукционе.</div>
+                        </div>
+                        <div class="flow-node">
+                            <div class="node-lbl">Действия</div>
+                            <div class="node-desc">Создала на сайте систему динамических промо-подборок («в наличии сегодня», «экспресс-монтаж»). Запустила под них гибкий сплит кампаний в РСЯ с упором на мгновенную боль клиента. Настроила управление ставками в режиме реального времени, синхронизируя их с температурными пиками на улице.</div>
+                        </div>
+                        <div class="flow-node">
+                            <div class="node-lbl">Результат</div>
+                            <div class="node-desc">План продаж на пике сезона выполнен на 93.7% при полном удержании стоимости целевого лида (CPA) в рамках экономически обоснованного ROI.</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 3: ARCHITECTURE & SPECIFICATIONS -->
+        <section id="architecture">
+            <div class="section-hdr">Архитектура ТЗ и Проектирование рекламных мест</div>
+            <div class="card spec-container">
+                <div class="card-meta">
+                    <div class="case-tag">B2B Product & UX Logic</div>
+                    <div class="metrics-bar">
+                        <div class="metric-item">
+                            <div class="metric-val">1M+</div>
+                            <div class="metric-lbl">Трафик платформы</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-title">Логика рекламного B2B-продукта на маркетплейсе</div>
+                <p style="color: var(--text-secondary); line-height: 1.5; font-size: 1.05rem;">Пример проектирования архитектуры коммерческого раздела «Рекламируйте там, где покупают» для привлечения внешних брендов и селлеров на крупную E-commerce площадку:</p>
+                
+                <div class="architecture-grid">
+                    <div class="arch-card">
+                        <h4>1. Проработка структуры болей</h4>
+                        <p>Деление контента на ключевые триггеры принятия решений: наличие готовой платежеспособной аудитории, скорость запуска кампаний и высокий уровень доверия к платформе.</p>
+                    </div>
+                    <div class="arch-card">
+                        <h4>2. Социальные доказательства</h4>
+                        <p>Интеграция блоков-акцентов: объем ежемесячного трафика (1М+), сила бренда и искусственное ограничение рекламных емкостей для борьбы с выгоранием аудитории.</p>
+                    </div>
+                    <div class="arch-card">
+                        <h4>3. Товарная матрица форматов</h4>
+                        <p>Сегментация рекламного инвентаря под любые бюджеты: сквозные баннеры, брендирование категорий, кастомные бренд-зоны и спецпроекты.</p>
+                    </div>
+                    <div class="arch-card">
+                        <h4>4. Сквозная аналитика</h4>
+                        <p>Полное проектирование карты кликов и UTM-разметки всех интерактивных элементов (кнопки «Оставить заявку», «Подробнее») для контроля конверсии воронки вглубь.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- INTERNAL SCRIPTS FOR SCROLL INTERACTION & ANIMATION -->
+    <script>
+        const sections = document.querySelectorAll('section');
+        const observerOptions = {
+            root: null,
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const sectionObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    const numbers = entry.target.querySelectorAll('.metric-val[data-target]');
+                    numbers.forEach(num => animateNumber(num));
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(sec => {
+            sectionObserver.observe(sec);
+        });
+
+        function animateNumber(element) {
+            const target = +element.getAttribute('data-target');
+            let count = 0;
+            const speed = target / 60;
+
+            const updateCount = () => {
+                if(count < target) {
+                    count += speed;
+                    if(element.innerText.includes('+')) {
+                        element.innerText = `+${Math.ceil(count)}%`;
+                    } else {
+                        element.innerText = `${Math.ceil(count)}%`;
+                    }
+                    setTimeout(updateCount, 16);
+                } else {
+                    element.innerText = element.innerText.includes('+') ? `+${target}%` : `${target}%`;
+                }
+            };
+            updateCount();
+        }
+    </script>
+</body>
+</html>
